@@ -1,0 +1,76 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Auditoría</h1>
+      <p>Registro de las acciones de los usuarios sobre los datos críticos: quién, qué y cuándo.</p>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-toolbar">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Buscar</mat-label>
+        <input matInput (input)="list.search($any($event.target).value)" placeholder="Usuario, entidad o detalle" #input />
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+      <app-filtros-listado [list]="list" [selects]="filtros" fechas="Fecha"></app-filtros-listado>
+    </div>
+
+    @if (list.$loading()) {
+      <mat-progress-bar mode="indeterminate" aria-label="Cargando registros"></mat-progress-bar>
+    }
+
+    <div class="table-scroll">
+      <table mat-table [dataSource]="list.$rows()" matSort (matSortChange)="list.onSort($event)">
+        <ng-container matColumnDef="fecha">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha y hora</th>
+          <td mat-cell *matCellDef="let row">{{ row.fecha | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="usuario">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Usuario</th>
+          <td mat-cell *matCellDef="let row"><strong>{{ row.usuario }}</strong></td>
+        </ng-container>
+
+        <ng-container matColumnDef="accion">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Acción</th>
+          <td mat-cell *matCellDef="let row"><span [class]="claseAccion(row.accion)">{{ acciones.get(row.accion) ?? row.accion }}</span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="entidad">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Entidad</th>
+          <td mat-cell *matCellDef="let row">{{ row.entidad }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="idRegistro">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let row">{{ row.idRegistro ?? '—' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="ip">
+          <th mat-header-cell *matHeaderCellDef>IP</th>
+          <td mat-cell *matCellDef="let row">{{ row.ip ?? '—' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="detalle">
+          <th mat-header-cell *matHeaderCellDef>Detalle</th>
+          <td mat-cell *matCellDef="let row" class="celda-detalle">
+            <span [matTooltip]="row.metodo + ' ' + row.ruta + ' (' + row.estadoHttp + ')'">{{ row.detalle || (row.metodo + ' ' + row.ruta) }}</span>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="no-data" [attr.colspan]="displayedColumns.length">
+            {{ input.value ? 'Sin resultados para "' + input.value + '"' : 'Aún no hay registros de auditoría' }}
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <mat-paginator [length]="list.$total()" [pageIndex]="list.page" [pageSize]="list.size"
+                   [pageSizeOptions]="[10, 20, 50, 100]" (page)="list.onPage($event)" aria-label="Seleccionar página de auditoría"></mat-paginator>
+  </div>
+</div>
