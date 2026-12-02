@@ -578,3 +578,35 @@ a {
     transition: none;
   }
 }
+
+/* ---------- Usuarios y roles ---------- */
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.muted {
+  color: var(--fd-muted);
+}
+
+.hint-sistema {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--fd-orange-soft);
+  font-size: 0.9rem;
+}
+
+mat-dialog-content .full {
+  width: 100%;
+}
+
+.celda-detalle {
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: var(--fd-muted);
+}

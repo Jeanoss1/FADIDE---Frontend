@@ -43,6 +43,8 @@
                 <span>{{ $verified() ? 'Sesión verificada' : 'Verificando...' }}</span>
             </span>
 
+            <app-notificaciones></app-notificaciones>
+
             <button mat-stroked-button class="logout" (click)="logout()">
                 <mat-icon>logout</mat-icon>
                 <span>Cerrar sesión</span>

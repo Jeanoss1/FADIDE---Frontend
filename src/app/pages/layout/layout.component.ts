@@ -11,6 +11,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { map } from 'rxjs';
 import { AuthService, ROL_LABEL } from '../../core/services/auth.service';
 import { RolNombre } from '../../model/rol';
+import { NotificacionesComponent } from '../../shared/notificaciones/notificaciones.component';
 
 interface MenuItem {
   label: string;
@@ -59,6 +60,8 @@ const MENU: MenuSection[] = [
       { label: 'Pagos', icon: 'payments', route: '/pages/pago', roles: GESTION },
       { label: 'Penalidades', icon: 'report_problem', route: '/pages/penalidad', roles: GESTION },
       { label: 'Usuarios', icon: 'manage_accounts', route: '/pages/usuario', roles: ['ADMIN'] },
+      { label: 'Roles', icon: 'admin_panel_settings', route: '/pages/rol', roles: ['ADMIN'] },
+      { label: 'Auditoría', icon: 'history', route: '/pages/auditoria', roles: ['ADMIN'] },
     ],
   },
 ];
@@ -73,7 +76,8 @@ const MENU: MenuSection[] = [
     MatTooltipModule,
     RouterLink,
     RouterLinkActive,
-    RouterOutlet
+    RouterOutlet,
+    NotificacionesComponent
   ],
   selector: 'app-layout',
   styleUrl: './layout.component.css',
