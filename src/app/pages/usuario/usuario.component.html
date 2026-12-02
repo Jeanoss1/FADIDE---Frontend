@@ -4,9 +4,12 @@
       <h1>Usuarios</h1>
       <p>Cuentas de acceso del personal y de los clientes.</p>
     </div>
-    <a mat-flat-button class="btn-primary" routerLink="/pages/usuario/new">
-      <mat-icon>person_add</mat-icon> Nuevo Usuario
-    </a>
+    <div class="header-actions">
+      <a mat-stroked-button routerLink="/pages/rol"><mat-icon>admin_panel_settings</mat-icon> Roles</a>
+      <a mat-flat-button class="btn-primary" routerLink="/pages/usuario/new">
+        <mat-icon>person_add</mat-icon> Nuevo Usuario
+      </a>
+    </div>
   </div>
 
   <router-outlet></router-outlet>
@@ -46,13 +49,30 @@
 
         <ng-container matColumnDef="nombreRol">
           <th mat-header-cell *matHeaderCellDef mat-sort-header>Rol</th>
-          <td mat-cell *matCellDef="let row"><span class="badge badge-orange">{{ row.nombreRol }}</span></td>
+          <td mat-cell *matCellDef="let row"><span class="badge badge-orange">{{ rolLabel[row.nombreRol] ?? row.nombreRol }}</span></td>
         </ng-container>
 
         <ng-container matColumnDef="activo">
           <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
           <td mat-cell *matCellDef="let row">
             <span class="badge" [class.badge-success]="row.activo" [class.badge-danger]="!row.activo">{{ row.activo ? 'Activo' : 'Inactivo' }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+          <td mat-cell *matCellDef="let row">
+            <a mat-icon-button [routerLink]="['edit', row.idUsuario]" matTooltip="Editar y asignar rol"
+               [attr.aria-label]="'Editar a ' + row.nombreCompleto"><mat-icon>edit</mat-icon></a>
+            @if (row.correo !== $miCorreo()) {
+              <button mat-icon-button (click)="cambiarEstado(row)" [matTooltip]="row.activo ? 'Desactivar' : 'Activar'"
+                      [attr.aria-label]="(row.activo ? 'Desactivar a ' : 'Activar a ') + row.nombreCompleto">
+                <mat-icon>{{ row.activo ? 'person_off' : 'person_check' }}</mat-icon>
+              </button>
+              <button mat-icon-button (click)="eliminar(row)" matTooltip="Eliminar" [attr.aria-label]="'Eliminar a ' + row.nombreCompleto">
+                <mat-icon color="warn">delete</mat-icon>
+              </button>
+            }
           </td>
         </ng-container>
 

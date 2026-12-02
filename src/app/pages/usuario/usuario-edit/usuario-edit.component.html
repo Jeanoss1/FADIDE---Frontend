@@ -1,5 +1,8 @@
 <form class="card form-card" [formGroup]="$form()" (submit)="save()">
-  <h2 class="card-title"><mat-icon>person_add</mat-icon> Nuevo usuario</h2>
+  <h2 class="card-title">
+    <mat-icon>{{ $isEdit() ? 'manage_accounts' : 'person_add' }}</mat-icon>
+    {{ $isEdit() ? 'Editar usuario' : 'Nuevo usuario' }}
+  </h2>
 
   <div class="form-grid">
     <mat-form-field appearance="outline">
@@ -31,17 +34,23 @@
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <mat-label>Contraseña</mat-label>
+      <mat-label>{{ $isEdit() ? 'Nueva contraseña (opcional)' : 'Contraseña' }}</mat-label>
       <input matInput [type]="$hidePassword() ? 'password' : 'text'" formControlName="password" autocomplete="new-password" />
-      <button mat-icon-button matSuffix type="button" (click)="$hidePassword.set(!$hidePassword())">
+      <button mat-icon-button matSuffix type="button" (click)="$hidePassword.set(!$hidePassword())"
+              [attr.aria-label]="$hidePassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'">
         <mat-icon>{{ $hidePassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
       </button>
+      @if ($isEdit()) {
+        <mat-hint>Déjala vacía para conservar la actual</mat-hint>
+      }
       <mat-error>Entre 8 y 72 caracteres</mat-error>
     </mat-form-field>
   </div>
 
   <div class="form-actions">
     <a mat-button routerLink="/pages/usuario">Cancelar</a>
-    <button mat-flat-button class="btn-primary" type="submit"><mat-icon>done</mat-icon> Crear usuario</button>
+    <button mat-flat-button class="btn-primary" type="submit">
+      <mat-icon>done</mat-icon> {{ $isEdit() ? 'Guardar cambios' : 'Crear usuario' }}
+    </button>
   </div>
 </form>
