@@ -58,7 +58,7 @@ export class PenalidadComponent {
 
   protected $penalidades = this.penalidadService.$dataChange;
   protected $canEdit = computed(() => this.authService.hasRole('ADMIN', 'GESTOR'));
-  protected displayedColumns = ['contrato', 'fechaAplicacion', 'montoUit', 'motivo', 'estado', 'acciones'];
+  protected displayedColumns = ['contrato', 'fechaAplicacion', 'tipo', 'montoSoles', 'montoUit', 'motivo', 'estado', 'acciones'];
 
   // Documentos de sustento de la penalidad (actas, informes, cartas, fotos, Excel...)
   verEvidencias(penalidad: Penalidad) {
