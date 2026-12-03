@@ -44,7 +44,7 @@
     width: 100%;
     height: 130px;
     object-fit: cover;
-    background: #eceff3;
+    background: var(--fd-chip-bg);
 }
 
 .photo figcaption {
@@ -135,7 +135,7 @@
     padding: 8px 10px;
     border: 1px solid var(--fd-border);
     border-radius: 10px;
-    background: #fafbfc;
+    background: var(--fd-surface-2);
 }
 
 .elegido img {
@@ -191,8 +191,8 @@
     justify-content: center;
     gap: 4px;
     height: 130px;
-    background: #eceff3;
-    color: #4b5563;
+    background: var(--fd-chip-bg);
+    color: var(--fd-header-text);
 }
 
 .icono-tipo mat-icon {

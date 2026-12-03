@@ -130,8 +130,8 @@
     height: 52px;
     border-radius: 6px;
     object-fit: cover;
-    background: #eceff3;
-    color: #4b5563;
+    background: var(--fd-chip-bg);
+    color: var(--fd-header-text);
 }
 
 .icono-tipo[data-categoria='PDF'] mat-icon { color: #c62828; }

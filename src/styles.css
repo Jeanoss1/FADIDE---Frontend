@@ -16,6 +16,98 @@
   --fd-info: #1a73e8;
   --fd-radius: 10px;
   --fd-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  /* superficies secundarias y mensajes (cambian con el tema) */
+  --fd-surface-2: #fafafa;
+  --fd-chip-bg: #eceff3;
+  --fd-header-text: #4b5563;
+  --fd-error-bg: #fdecea;
+  --fd-error-text: #8a1c13;
+  --fd-ok-bg: #dcfce7;
+  --fd-ok-text: #166534;
+  --fd-warn-bg: #fef3c7;
+  --fd-warn-text: #92400e;
+  --fd-transition: 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ---------- Tema oscuro (ThemeService agrega .theme-dark a <html>) ----------
+   color-scheme: dark hace que Angular Material use sus tokens oscuros (light-dark()).
+   Colores elegidos para mantener el contraste WCAG 2.1 AA (texto >= 4.5:1). */
+html.theme-dark {
+  color-scheme: dark;
+  --fd-orange-soft: #3a2614;
+  --fd-bg: #121417;
+  --fd-surface: #1c1f24;
+  --fd-surface-2: #23272d;
+  --fd-text: #e6e8eb;
+  --fd-muted: #a3aab4;
+  --fd-border: #343a42;
+  --fd-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --fd-chip-bg: #2c3138;
+  --fd-header-text: #c3c9d1;
+  --fd-error-bg: #3b1d1a;
+  --fd-error-text: #f5b4ad;
+  --fd-ok-bg: #16301f;
+  --fd-ok-text: #86efac;
+  --fd-warn-bg: #3a2d10;
+  --fd-warn-text: #fcd34d;
+}
+
+html {
+  color-scheme: light;
+}
+
+/* ---------- Accesibilidad y movimiento ---------- */
+:focus-visible {
+  outline: 3px solid var(--fd-orange);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--fd-orange-dark);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--fd-transition);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+@keyframes fd-entrada {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.page {
+  animation: fd-entrada 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.card, .table-card {
+  transition: box-shadow var(--fd-transition), background-color var(--fd-transition), color var(--fd-transition);
+}
+
+.card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+body {
+  transition: background-color var(--fd-transition), color var(--fd-transition);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 * {
@@ -113,8 +205,8 @@ a {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #4b5563;
-  background: #fafafa;
+  color: var(--fd-header-text);
+  background: var(--fd-surface-2);
 }
 
 .table-toolbar {
@@ -189,7 +281,7 @@ a {
 .progress {
   height: 10px;
   border-radius: 999px;
-  background: #eceff3;
+  background: var(--fd-chip-bg);
   overflow: hidden;
 }
 
@@ -244,7 +336,7 @@ a {
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 100vh;
-  background: #fff;
+  background: var(--fd-surface);
 }
 
 .auth-side {
@@ -345,8 +437,8 @@ a {
   margin-bottom: 14px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: #fdecea;
-  color: #8a1c13;
+  background: var(--fd-error-bg);
+  color: var(--fd-error-text);
   font-size: 0.9rem;
 }
 
@@ -417,7 +509,7 @@ a {
   align-items: center;
   gap: 14px;
   padding: 10px 24px;
-  background: #fff;
+  background: var(--fd-surface);
   border-bottom: 2px solid var(--fd-orange);
 }
 
@@ -448,8 +540,8 @@ a {
   margin-bottom: 12px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: #fdecea;
-  color: #8a1c13;
+  background: var(--fd-error-bg);
+  color: var(--fd-error-text);
   font-size: 0.9rem;
 }
 
