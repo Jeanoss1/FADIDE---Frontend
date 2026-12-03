@@ -12,6 +12,6 @@ export class UsuarioRequest {
     nombreCompleto: string;
     correo: string;
     documento: string;
-    password: string;
+    password: string | null;   // en edición: null = conservar la actual
     idRol: number;
 }

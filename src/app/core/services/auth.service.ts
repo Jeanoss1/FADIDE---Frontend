@@ -8,7 +8,7 @@ import { RolNombre } from '../../model/rol';
 
 const STORAGE_KEY = 'sisco_session';
 
-export const ROL_LABEL: Record<RolNombre, string> = {
+export const ROL_LABEL: Record<string, string> = {
     ADMIN: 'Administrador',
     GESTOR: 'Gestor',
     SUPERVISOR: 'Supervisor',

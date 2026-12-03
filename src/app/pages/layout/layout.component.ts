@@ -10,7 +10,9 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { map } from 'rxjs';
 import { AuthService, ROL_LABEL } from '../../core/services/auth.service';
+import { ThemeService } from '../../core/services/theme.service';
 import { RolNombre } from '../../model/rol';
+import { NotificacionesComponent } from '../../shared/notificaciones/notificaciones.component';
 
 interface MenuItem {
   label: string;
@@ -59,6 +61,8 @@ const MENU: MenuSection[] = [
       { label: 'Pagos', icon: 'payments', route: '/pages/pago', roles: GESTION },
       { label: 'Penalidades', icon: 'report_problem', route: '/pages/penalidad', roles: GESTION },
       { label: 'Usuarios', icon: 'manage_accounts', route: '/pages/usuario', roles: ['ADMIN'] },
+      { label: 'Roles', icon: 'admin_panel_settings', route: '/pages/rol', roles: ['ADMIN'] },
+      { label: 'Auditoría', icon: 'history', route: '/pages/auditoria', roles: ['ADMIN'] },
     ],
   },
 ];
@@ -73,7 +77,8 @@ const MENU: MenuSection[] = [
     MatTooltipModule,
     RouterLink,
     RouterLinkActive,
-    RouterOutlet
+    RouterOutlet,
+    NotificacionesComponent
   ],
   selector: 'app-layout',
   styleUrl: './layout.component.css',
@@ -82,6 +87,10 @@ const MENU: MenuSection[] = [
 export class LayoutComponent {
   private readonly authService = inject(AuthService);
   private readonly breakpoint = inject(BreakpointObserver);
+  private readonly themeService = inject(ThemeService);
+
+  // Tema claro/oscuro (requisito de diseño accesible)
+  protected $oscuro = computed(() => this.themeService.$tema() === 'oscuro');
 
   protected $session = this.authService.$session;
   // Comprobante de sesión: true cuando el backend confirmó el token; y su fecha de expiración
@@ -108,6 +117,10 @@ export class LayoutComponent {
     const rol = this.authService.$rol();
     return rol ? ROL_LABEL[rol] : '';
   });
+
+  alternarTema() {
+    this.themeService.alternar();
+  }
 
   logout() {
     this.authService.logout();

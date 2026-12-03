@@ -7,6 +7,14 @@
   --guia: #eceef1;
 }
 
+/* Tema oscuro: pista y guías tenues; la serie se aclara para mantener el contraste sobre fondo oscuro */
+:host-context(html.theme-dark) {
+  --serie: #f7811e;
+  --serie-hover: #ffa04d;
+  --pista: #2f3339;
+  --guia: #343a42;
+}
+
 .grafico {
   margin: 0;
 }
@@ -47,7 +55,7 @@
   flex: 1;
   display: flex;
   gap: 2px;
-  border-bottom: 1px solid #c9ccd1;
+  border-bottom: 1px solid var(--fd-border);
   margin-bottom: 22px;
 }
 
