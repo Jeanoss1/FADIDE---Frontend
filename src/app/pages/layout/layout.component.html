@@ -1,10 +1,11 @@
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 <mat-sidenav-container class="layout">
-    <mat-sidenav #sidenav class="sidebar" [mode]="$isMobile() ? 'over' : 'side'" [opened]="!$isMobile()">
+    <mat-sidenav #sidenav class="sidebar" aria-label="Menú principal" [mode]="$isMobile() ? 'over' : 'side'" [opened]="!$isMobile()">
         <a class="brand" routerLink="/pages/dashboard">
             <img src="images/logo-fadide.png" alt="FADIDE Ingeniería y Construcción">
         </a>
 
-        <nav>
+        <nav aria-label="Secciones del sistema">
             @for (section of $menu(); track section.title) {
                 <p class="section-title">{{ section.title }}</p>
                 @for (item of section.items; track item.route) {
@@ -22,7 +23,8 @@
 
     <mat-sidenav-content class="content">
         <header class="topbar">
-            <button mat-icon-button class="menu-btn" (click)="sidenav.toggle()" matTooltip="Menú">
+            <button mat-icon-button class="menu-btn" (click)="sidenav.toggle()" matTooltip="Menú"
+                [attr.aria-label]="sidenav.opened ? 'Ocultar menú' : 'Mostrar menú'" [attr.aria-expanded]="sidenav.opened">
                 <mat-icon>{{ sidenav.opened ? 'menu_open' : 'menu' }}</mat-icon>
             </button>
 
@@ -43,13 +45,22 @@
                 <span>{{ $verified() ? 'Sesión verificada' : 'Verificando...' }}</span>
             </span>
 
+            <button mat-icon-button class="theme-btn" (click)="alternarTema()"
+                [matTooltip]="$oscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+                [attr.aria-label]="$oscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+                [attr.aria-pressed]="$oscuro()">
+                <mat-icon>{{ $oscuro() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+            </button>
+
+            <app-notificaciones></app-notificaciones>
+
             <button mat-stroked-button class="logout" (click)="logout()">
                 <mat-icon>logout</mat-icon>
                 <span>Cerrar sesión</span>
             </button>
         </header>
 
-        <main>
+        <main id="contenido" tabindex="-1">
             <router-outlet></router-outlet>
         </main>
     </mat-sidenav-content>

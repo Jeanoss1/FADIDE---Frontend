@@ -23,6 +23,8 @@ import { PenalidadComponent } from './pages/penalidad/penalidad.component';
 import { PenalidadEditComponent } from './pages/penalidad/penalidad-edit/penalidad-edit.component';
 import { UsuarioComponent } from './pages/usuario/usuario.component';
 import { UsuarioEditComponent } from './pages/usuario/usuario-edit/usuario-edit.component';
+import { RolComponent } from './pages/rol/rol.component';
+import { AuditoriaComponent } from './pages/auditoria/auditoria.component';
 import { ForbiddenComponent } from './pages/forbidden/forbidden.component';
 import { MiObraComponent } from './pages/portal/mi-obra/mi-obra.component';
 import { ReporteComponent } from './pages/reporte/reporte.component';
@@ -92,9 +94,12 @@ export const routes: Routes = [
             {
                 path: 'usuario', component: UsuarioComponent, data: { roles: ['ADMIN'] }, title: 'Usuarios | SISCO',
                 children: [
-                    { path: 'new', component: UsuarioEditComponent }
+                    { path: 'new', component: UsuarioEditComponent },
+                    { path: 'edit/:id', component: UsuarioEditComponent }
                 ]
             },
+            { path: 'rol', component: RolComponent, data: { roles: ['ADMIN'] }, title: 'Roles | SISCO' },
+            { path: 'auditoria', component: AuditoriaComponent, data: { roles: ['ADMIN'] }, title: 'Auditoría | SISCO' },
             { path: 'reporte', component: ReporteComponent, title: 'Reportes | SISCO' },
             { path: 'forbidden', component: ForbiddenComponent, title: 'Acceso denegado | SISCO' },
         ]

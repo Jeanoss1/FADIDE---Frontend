@@ -1,5 +1,11 @@
 :host {
     display: block;
+    color-scheme: light;
+    color: #1f2328;
+}
+
+:host {
+    display: block;
     background: #fff;
 }
 

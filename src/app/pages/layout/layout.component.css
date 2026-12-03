@@ -89,7 +89,7 @@ nav {
     align-items: center;
     gap: 14px;
     padding: 12px 24px;
-    background: linear-gradient(90deg, #fff 60%, var(--fd-orange-soft));
+    background: linear-gradient(90deg, var(--fd-surface) 60%, var(--fd-orange-soft));
     border-bottom: 2px solid var(--fd-orange);
 }
 
@@ -134,8 +134,8 @@ nav {
     border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 600;
-    color: #166534;
-    background: #dcfce7;
+    color: var(--fd-ok-text);
+    background: var(--fd-ok-bg);
     cursor: default;
 }
 
@@ -146,8 +146,8 @@ nav {
 }
 
 .session-chip.pending {
-    color: #92400e;
-    background: #fef3c7;
+    color: var(--fd-warn-text);
+    background: var(--fd-warn-bg);
 }
 
 .logout {

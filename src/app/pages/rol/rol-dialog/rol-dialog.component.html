@@ -1,0 +1,26 @@
+<h2 mat-dialog-title>{{ data ? 'Editar rol' : 'Nuevo rol' }}</h2>
+
+<form [formGroup]="form" (submit)="guardar()">
+  <mat-dialog-content>
+    @if (data?.sistema) {
+      <p class="hint-sistema">Rol del sistema: la seguridad depende de su nombre, por eso solo se puede editar la descripción.</p>
+    }
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="nombre" (input)="normalizar()" placeholder="ASISTENTE_OBRA" />
+      <mat-hint>Mayúsculas y guion bajo (3 a 50 caracteres)</mat-hint>
+      <mat-error>Use de 3 a 50 letras mayúsculas o guion bajo</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Descripción</mat-label>
+      <textarea matInput rows="3" formControlName="descripcion" placeholder="Responsabilidades del rol"></textarea>
+      <mat-error>Máximo 200 caracteres</mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancelar</button>
+    <button mat-flat-button class="btn-primary" type="submit">{{ data ? 'Guardar cambios' : 'Crear rol' }}</button>
+  </mat-dialog-actions>
+</form>

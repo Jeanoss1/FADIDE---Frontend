@@ -1,0 +1,26 @@
+<button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="Notificaciones"
+        [attr.aria-label]="$noLeidas() > 0 ? 'Notificaciones: ' + $noLeidas() + ' sin leer' : 'Notificaciones'">
+  <mat-icon [matBadge]="$noLeidas()" [matBadgeHidden]="$noLeidas() === 0" matBadgeColor="warn" matBadgeSize="small"
+            aria-hidden="false">notifications</mat-icon>
+</button>
+
+<mat-menu #menu="matMenu" xPosition="before" class="menu-notificaciones">
+  <div class="cabecera" (click)="$event.stopPropagation()">
+    <strong>Notificaciones</strong>
+    @if ($noLeidas() > 0) {
+      <button mat-button type="button" (click)="marcarTodas($event)">Marcar todas como leídas</button>
+    }
+  </div>
+  @for (n of $lista(); track n.idNotificacion) {
+    <button mat-menu-item class="item" [class.no-leida]="!n.leida" (click)="abrir(n)">
+      <mat-icon>{{ iconos[n.tipo] ?? 'notifications' }}</mat-icon>
+      <span class="texto">
+        <span class="titulo">{{ n.titulo }}</span>
+        <span class="mensaje">{{ n.mensaje }}</span>
+        <span class="fecha">{{ n.fecha | date: 'dd/MM/yyyy HH:mm' }}</span>
+      </span>
+    </button>
+  } @empty {
+    <p class="vacio">No tiene notificaciones.</p>
+  }
+</mat-menu>
