@@ -3,6 +3,15 @@
 
   <div class="form-grid">
     <mat-form-field appearance="outline">
+      <mat-label>Tipo de penalidad</mat-label>
+      <mat-select formControlName="tipo">
+        @for (t of tipos; track t.valor) {
+          <mat-option [value]="t.valor">{{ t.etiqueta }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
       <mat-label>Contrato</mat-label>
       <mat-select formControlName="idContrato">
         @for (c of $contratos(); track c.idContrato) {
@@ -12,11 +21,19 @@
       <mat-error>Selecciona el contrato</mat-error>
     </mat-form-field>
 
-    <mat-form-field appearance="outline">
-      <mat-label>Monto (UIT)</mat-label>
-      <input matInput type="number" step="0.0001" formControlName="montoUit" />
-      <mat-error>{{ errorMessage($form().controls.montoUit, 'El monto en UIT') }}</mat-error>
-    </mat-form-field>
+    @if ($form().controls.tipo.value === 'MORA') {
+      <mat-form-field appearance="outline">
+        <mat-label>Días de atraso</mat-label>
+        <input matInput type="number" step="1" formControlName="diasAtraso" />
+        <mat-error>{{ errorMessage($form().controls.diasAtraso, 'Los días de atraso') }}</mat-error>
+      </mat-form-field>
+    } @else {
+      <mat-form-field appearance="outline">
+        <mat-label>Monto (UIT)</mat-label>
+        <input matInput type="number" step="0.0001" formControlName="montoUit" />
+        <mat-error>{{ errorMessage($form().controls.montoUit, 'El monto en UIT') }}</mat-error>
+      </mat-form-field>
+    }
 
     <mat-form-field appearance="outline">
       <mat-label>Fecha de aplicación</mat-label>
@@ -39,6 +56,30 @@
       <mat-error>{{ errorMessage($form().controls.motivo, 'El motivo') }}</mat-error>
     </mat-form-field>
   </div>
+
+  @if ($form().controls.tipo.value === 'MORA') {
+    <section class="calculo-mora" aria-live="polite" aria-label="Cálculo de la penalidad por mora">
+      <h3>Cálculo de la penalidad por mora</h3>
+      <p class="formula">Penalidad diaria = (0,10 × monto vigente) / (F × plazo en días). F = 0,40 si el plazo es de hasta 60 días y 0,25 si es mayor; la mora acumulada no supera el 10 % del monto vigente (Reglamento de la Ley N.° 32069).</p>
+      @if ($calculo(); as c) {
+        <dl>
+          <dt>Monto vigente</dt><dd>S/ {{ c.montoVigente | number: '1.2-2' }}</dd>
+          <dt>Plazo del contrato</dt><dd>{{ c.plazoDias }} días (F = {{ c.factorF | number: '1.2-2' }})</dd>
+          <dt>Penalidad diaria</dt><dd>S/ {{ c.penalidadDiaria | number: '1.2-2' }}</dd>
+          <dt>Calculada ({{ c.diasAtraso }} días)</dt><dd>S/ {{ c.penalidadCalculada | number: '1.2-2' }}</dd>
+          <dt>Mora ya aplicada / tope</dt><dd>S/ {{ c.moraAcumulada | number: '1.2-2' }} / S/ {{ c.tope | number: '1.2-2' }}</dd>
+          <dt>A aplicar</dt><dd><strong>S/ {{ c.penalidadAplicable | number: '1.2-2' }}</strong> ({{ c.equivalenteUit | number: '1.2-4' }} UIT)</dd>
+        </dl>
+        @if (c.topeAlcanzado) {
+          <p class="aviso">Se aplicó el tope del 10 % del monto vigente del contrato.</p>
+        }
+      } @else if ($errorCalculo()) {
+        <p class="aviso">{{ $errorCalculo() }}</p>
+      } @else {
+        <p>Selecciona el contrato e ingresa los días de atraso para ver el cálculo.</p>
+      }
+    </section>
+  }
 
   <div class="form-actions">
     <a mat-button routerLink="/pages/penalidad">Cancelar</a>
