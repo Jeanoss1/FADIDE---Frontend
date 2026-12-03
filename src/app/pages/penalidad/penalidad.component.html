@@ -2,7 +2,7 @@
   <div class="page-header">
     <div>
       <h1>Penalidades</h1>
-      <p>Penalidades contractuales expresadas en UIT.</p>
+      <p>Penalidades por mora y otras penalidades contractuales (Ley N.° 32069).</p>
     </div>
     @if ($canEdit()) {
       <a mat-flat-button class="btn-primary" routerLink="/pages/penalidad/new">
@@ -43,8 +43,20 @@
           <td mat-cell *matCellDef="let row">{{ row.fechaAplicacion | date: 'dd/MM/yyyy' }}</td>
         </ng-container>
 
+        <ng-container matColumnDef="tipo">
+          <th mat-header-cell *matHeaderCellDef>Tipo</th>
+          <td mat-cell *matCellDef="let row">
+            {{ row.tipo === 'MORA' ? 'Mora (' + row.diasAtraso + ' días)' : 'Otra' }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="montoSoles">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Monto (S/)</th>
+          <td mat-cell *matCellDef="let row">{{ row.montoSoles | number: '1.2-2' }}</td>
+        </ng-container>
+
         <ng-container matColumnDef="montoUit">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>Monto (UIT)</th>
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>UIT</th>
           <td mat-cell *matCellDef="let row">{{ row.montoUit | number: '1.2-4' }}</td>
         </ng-container>
 
