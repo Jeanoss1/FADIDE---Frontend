@@ -51,6 +51,46 @@
         </mat-select>
         <mat-hint>Opcional: puedes asignar varios contratistas</mat-hint>
       </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Residente de obra</mat-label>
+        <input matInput formControlName="residente" placeholder="Ing. nombre y apellidos" />
+        <mat-hint>Ingeniero designado por el contratista</mat-hint>
+        <mat-error>{{ errorMessage($form().controls.residente, 'El residente') }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>CIP del residente</mat-label>
+        <input matInput formControlName="cipResidente" placeholder="184523" inputmode="numeric" />
+        <mat-hint>Colegiatura en el Colegio de Ingenieros</mat-hint>
+        <mat-error>El CIP debe tener entre 4 y 7 dígitos</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Gestor asignado</mat-label>
+        <mat-select formControlName="idGestor">
+          <mat-option [value]="null">Sin asignar</mat-option>
+          @for (u of $gestores(); track u.id) {
+            <mat-option [value]="u.id">{{ u.nombre }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>Contratos, pagos, penalidades y licencias</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Supervisor asignado</mat-label>
+        <mat-select formControlName="idSupervisor">
+          <mat-option [value]="null">Sin asignar</mat-option>
+          @for (u of $supervisores(); track u.id) {
+            <mat-option [value]="u.id">{{ u.nombre }}</mat-option>
+          }
+        </mat-select>
+        <mat-hint>Supervisiones, observaciones y evidencias</mat-hint>
+      </mat-form-field>
+
+      @if (!isAdmin) {
+        <div class="full dialog-hint"><mat-icon inline>lock</mat-icon> Solo el administrador asigna o cambia al gestor y al supervisor de la obra.</div>
+      }
     </div>
   </mat-dialog-content>
 

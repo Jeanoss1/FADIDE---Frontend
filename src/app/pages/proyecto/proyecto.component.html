@@ -2,9 +2,9 @@
   <div class="page-header">
     <div>
       <h1>Obras</h1>
-      <p>Proyectos de construcción supervisados por FADIDE.</p>
+      <p>{{ $isAdmin() ? 'Proyectos de construcción supervisados por FADIDE y sus responsables.' : 'Obras que el administrador te asignó.' }}</p>
     </div>
-    @if ($canEdit()) {
+    @if ($isAdmin()) {
       <button mat-flat-button class="btn-primary" (click)="openDialog()">
         <mat-icon>add</mat-icon> Nueva Obra
       </button>
@@ -31,7 +31,7 @@
       <table mat-table [dataSource]="list.$rows()" matSort (matSortChange)="list.onSort($event)">
         <ng-container matColumnDef="nombre">
           <th mat-header-cell *matHeaderCellDef mat-sort-header>Obra</th>
-          <td mat-cell *matCellDef="let row"><strong>{{ row.nombre }}</strong></td>
+          <td mat-cell *matCellDef="let row"><strong>{{ row.nombre }}</strong><br /><small>{{ row.ubicacion }}</small></td>
         </ng-container>
 
         <ng-container matColumnDef="ubicacion">
@@ -49,6 +49,24 @@
           <td mat-cell *matCellDef="let row">{{ contratistasText(row) }}</td>
         </ng-container>
 
+        <ng-container matColumnDef="residente">
+          <th mat-header-cell *matHeaderCellDef>Residente</th>
+          <td mat-cell *matCellDef="let row">
+            {{ row.residente ?? '—' }}
+            @if (row.cipResidente) {<br /><small>CIP {{ row.cipResidente }}</small>}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="gestor">
+          <th mat-header-cell *matHeaderCellDef>Gestor</th>
+          <td mat-cell *matCellDef="let row">{{ row.gestor ?? 'Sin asignar' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="supervisor">
+          <th mat-header-cell *matHeaderCellDef>Supervisor</th>
+          <td mat-cell *matCellDef="let row">{{ row.supervisor ?? 'Sin asignar' }}</td>
+        </ng-container>
+
         <ng-container matColumnDef="estado">
           <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
           <td mat-cell *matCellDef="let row"><span [class]="row.estado | estadoClass">{{ row.estado | estadoLabel }}</span></td>
@@ -60,9 +78,11 @@
             <button mat-icon-button (click)="openDialog(row)" matTooltip="Editar">
               <mat-icon>edit</mat-icon>
             </button>
-            <button mat-icon-button (click)="delete(row)" matTooltip="Eliminar">
-              <mat-icon color="warn">delete</mat-icon>
-            </button>
+            @if ($isAdmin()) {
+              <button mat-icon-button (click)="delete(row)" matTooltip="Eliminar">
+                <mat-icon color="warn">delete</mat-icon>
+              </button>
+            }
           </td>
         </ng-container>
 

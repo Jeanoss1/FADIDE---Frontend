@@ -49,9 +49,11 @@ export class ProyectoComponent {
   private readonly dialog = inject(MatDialog);
 
   protected $proyectos = this.proyectoService.$dataChange;
+  // El ADMIN registra y elimina obras y asigna responsables; el GESTOR edita los datos de sus obras
   protected $canEdit = computed(() => this.authService.hasRole('ADMIN', 'GESTOR'));
+  protected $isAdmin = computed(() => this.authService.hasRole('ADMIN'));
   protected $displayedColumns = computed(() => {
-    const cols = ['nombre', 'ubicacion', 'cliente', 'contratistas', 'estado'];
+    const cols = ['nombre', 'cliente', 'residente', 'gestor', 'supervisor', 'estado'];
     return this.$canEdit() ? [...cols, 'actions'] : cols;
   });
 

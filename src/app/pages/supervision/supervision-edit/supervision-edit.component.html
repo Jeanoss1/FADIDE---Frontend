@@ -9,6 +9,7 @@
           <mat-option [value]="c.idContrato">{{ c.numeroContrato }}</mat-option>
         }
       </mat-select>
+      <mat-hint>{{ $contratos().length ? 'Contratos de tus obras asignadas' : 'No tienes obras asignadas: solicítalo al administrador' }}</mat-hint>
       <mat-error>Selecciona el contrato</mat-error>
     </mat-form-field>
 

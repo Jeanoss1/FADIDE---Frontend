@@ -18,6 +18,14 @@ export class Proyecto {
     estado: EstadoProyecto;
     cliente: Cliente;
     contratistas: Contratista[];
+    // Residente de obra: ingeniero que designa el contratista (no es usuario del sistema)
+    residente: string | null;
+    cipResidente: string | null;
+    // Responsables asignados por el ADMIN (null = sin asignar)
+    idGestor: number | null;
+    gestor: string | null;
+    idSupervisor: number | null;
+    supervisor: string | null;
 }
 
 // Cuerpo que espera el backend al crear / actualizar
@@ -27,4 +35,8 @@ export class ProyectoRequest {
     estado: EstadoProyecto;
     idCliente: number;
     idContratistas: number[];
+    residente: string | null;
+    cipResidente: string | null;
+    idGestor: number | null;
+    idSupervisor: number | null;
 }

@@ -591,6 +591,18 @@ a {
   padding-top: 6px;
 }
 
+/* Aviso informativo dentro de un formulario (por ejemplo, campos que solo cambia el ADMIN) */
+.dialog-hint {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--fd-surface-alt, rgba(0, 0, 0, 0.04));
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
 /* ---------- Barra de filtros de los listados paginados ---------- */
 .table-toolbar {
   flex-wrap: wrap;
